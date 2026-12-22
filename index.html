@@ -80,6 +80,7 @@ h1{font-size:clamp(38px,10.5vw,54px);line-height:1.05}h2{font-size:clamp(30px,8v
 .glass{position:relative;width:100%;min-height:190px;border-radius:14px;overflow:hidden;background:linear-gradient(#12374a,#2b6178);color:#fff;display:grid;place-items:center;padding:20px}
 .glass canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .8s}
 .clue{font-size:clamp(26px,7vw,34px);line-height:1.2}
+.big{font:400 clamp(36px,10vw,52px)/1.05 Fo,Georgia,serif;color:#0f5862;text-wrap:balance}
 ul{list-style:none;padding:0;display:grid;gap:8px;font-size:18px}
 form{display:grid;gap:10px;width:min(400px,100%)}label{font-weight:600}
 input{min-height:52px;width:100%;border-radius:14px;border:1.5px solid #2b7f85;background:#fff;text-align:center;padding:8px 14px}input::placeholder{color:#55737a}
@@ -170,7 +171,7 @@ function guess(){
 }
 function end(i){
   document.body.classList.add("end");
-  show(`<h2 tabindex="-1">La risposta è nel vostro regalo</h2><p>${i?`Avete detto: «${esc(i)}». `:""}Apritelo e scoprite se avevate indovinato.</p><p class="sign">Buon Natale, ${esc(NOMI)}!<br>${esc(FIRMA)}</p><button class="re">Rifate il quiz</button>`);
+  show(`<p class="tag">${i?`Avete detto: «${esc(i)}». `:""}Ecco la risposta giusta:</p><h2 tabindex="-1">Il vostro regalo è…</h2><p class="big">Una giornata alle QC Terme</p><p>Ingresso alle terme, una notte in hotel e il pranzo.<br>Il dove e il quando li scegliete voi.</p><p class="sign">Buon Natale, ${esc(NOMI)}!<br>${esc(FIRMA)}</p><button class="re">Rifate il quiz</button>`);
   $(".re").onclick=()=>{document.body.classList.remove("end");light(0);ask(0)};
 }
 $("#go").onclick=()=>ask(0);
